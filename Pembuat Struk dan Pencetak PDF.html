@@ -158,7 +158,7 @@ $('prn').onclick=async()=>{if(busy)return;if(!chr)return say('Hubungkan printer 
   say('Selesai dicetak')}catch(e){say('Gagal cetak: '+e.message)}finally{busy=false}};
 
 /* navigasi & preview */
-function go(n){tab=n;job++;document.querySelector('main').hidden=!n;$('home').hidden=!!n;$('back').hidden=$('prn').hidden=!n;$('ttl').textContent=['Receipt Editor By Romy','Receipt Editor','PDF Printer'][n];scrollTo(0,0);if(!n)return;$('ed').hidden=$('offl').hidden=n!=1;$('pdf').hidden=n!=2;n==1?draw():drawPdf()}
+function go(n){tab=n;job++;document.querySelector('main').hidden=!n;$('home').hidden=!!n;$('back').hidden=$('prn').hidden=!n;$('ttl').textContent=['Pembuat Struk dan Pencetak PDF','Pembuat Struk','Pencetak PDF'][n];scrollTo(0,0);if(!n)return;$('ed').hidden=$('offl').hidden=n!=1;$('pdf').hidden=n!=2;n==1?draw():drawPdf()}
 $('t1').onclick=()=>go(1);$('t2').onclick=()=>go(2);$('back').onclick=()=>go(0);
 $('off').oninput=draw;$('paper').onchange=()=>go(tab);
 $('zoom').oninput=()=>[...$('pv').children].forEach(c=>c.style.width=c.width*$('zoom').value/100+'px');
