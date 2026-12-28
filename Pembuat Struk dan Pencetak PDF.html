@@ -32,7 +32,7 @@ section,.blk{background:var(--card);border:1px solid var(--line);border-radius:1
 <div class="row"><button id="con">Hubungkan printer</button><button id="prn" hidden class="pri">Cetak</button>
 <select id="paper"><option value="384">58 mm</option><option value="576">80 mm</option></select><span id="stat">Belum terhubung</span></div>
 </header>
-<div id="home"><h1>Mau cetak apa?</h1><p>Pilih salah satu menu.</p><div class="menu"><button id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><b>Pembuat Struk</b><span>Susun struk dari blok, simpan template, lalu cetak.</span></button><button id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg><b>Pencetak PDF</b><span>Upload hingga 30 file PDF, lihat preview, lalu cetak.</span></button></div></div>
+<div id="home"><h1>Mau cetak apa?</h1><p>Pilih salah satu menu.</p><div class="menu"><button id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><b>Pencetak Struk</b><span>Susun struk dari blok, simpan template, lalu cetak.</span></button><button id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg><b>Pencetak PDF</b><span>Upload hingga 30 file PDF, lihat preview, lalu cetak.</span></button></div></div>
 <main hidden>
 <div>
 <div id="ed">
@@ -132,7 +132,7 @@ $('del').onclick=()=>{if(confirm('Hapus template ini?')){tpls[cur]=null;store('r
 $('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'receipt-editor',tpls})])),download:'template-struk.db'});a.click()};
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!='receipt-editor')throw 0;tpls=d.tpls.slice(0,5);store('r4t',tpls);load(0);say('Template diimpor')}catch(x){say('File .db tidak cocok dengan versi ini')}e.target.value=''};
 
-/* Pencetak PDF */
+/* PDF printer */
 async function pages(f,width){const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];for(let n=1;n<=doc.numPages;n++){const p=await doc.getPage(n),v=p.getViewport({scale:width/p.getViewport({scale:1}).width}),c=el('canvas',{width,height:Math.ceil(v.height)});await p.render({canvasContext:c.getContext('2d'),viewport:v,intent:'print'}).promise;out.push(mono(c,c.height))}return out}
 let job=0;
 async function drawPdf(){const me=++job;show([]);for(const f of [...files]){try{const list=await pages(f,W());if(me!=job)return;list.forEach(c=>{c.style.width=c.width*$('zoom').value/100+'px';$('pv').append(c)})}catch(e){say('Gagal membuka '+f.name)}}}
@@ -158,7 +158,7 @@ $('prn').onclick=async()=>{if(busy)return;if(!chr)return say('Hubungkan printer 
   say('Selesai dicetak')}catch(e){say('Gagal cetak: '+e.message)}finally{busy=false}};
 
 /* navigasi & preview */
-function go(n){tab=n;job++;document.querySelector('main').hidden=!n;$('home').hidden=!!n;$('back').hidden=$('prn').hidden=!n;$('ttl').textContent=['Pembuat Struk dan Pencetak PDF','Pembuat Struk','Pencetak PDF'][n];scrollTo(0,0);if(!n)return;$('ed').hidden=$('offl').hidden=n!=1;$('pdf').hidden=n!=2;n==1?draw():drawPdf()}
+function go(n){tab=n;job++;document.querySelector('main').hidden=!n;$('home').hidden=!!n;$('back').hidden=$('prn').hidden=!n;$('ttl').textContent=['Pembuat Struk dan Pencetak PDF','Pencetak Struk','Pencetak PDF'][n];scrollTo(0,0);if(!n)return;$('ed').hidden=$('offl').hidden=n!=1;$('pdf').hidden=n!=2;n==1?draw():drawPdf()}
 $('t1').onclick=()=>go(1);$('t2').onclick=()=>go(2);$('back').onclick=()=>go(0);
 $('off').oninput=draw;$('paper').onchange=()=>go(tab);
 $('zoom').oninput=()=>[...$('pv').children].forEach(c=>c.style.width=c.width*$('zoom').value/100+'px');
