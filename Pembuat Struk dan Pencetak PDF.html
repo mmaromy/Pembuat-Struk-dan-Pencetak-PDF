@@ -132,7 +132,7 @@ $('del').onclick=()=>{if(confirm('Hapus template ini?')){tpls[cur]=null;store('r
 $('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({app:'receipt-editor',tpls})])),download:'template-struk.db'});a.click()};
 $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.app!='receipt-editor')throw 0;tpls=d.tpls.slice(0,5);store('r4t',tpls);load(0);say('Template diimpor')}catch(x){say('File .db tidak cocok dengan versi ini')}e.target.value=''};
 
-/* PDF printer */
+/* Pencetak PDF */
 async function pages(f,width){const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];for(let n=1;n<=doc.numPages;n++){const p=await doc.getPage(n),v=p.getViewport({scale:width/p.getViewport({scale:1}).width}),c=el('canvas',{width,height:Math.ceil(v.height)});await p.render({canvasContext:c.getContext('2d'),viewport:v,intent:'print'}).promise;out.push(mono(c,c.height))}return out}
 let job=0;
 async function drawPdf(){const me=++job;show([]);for(const f of [...files]){try{const list=await pages(f,W());if(me!=job)return;list.forEach(c=>{c.style.width=c.width*$('zoom').value/100+'px';$('pv').append(c)})}catch(e){say('Gagal membuka '+f.name)}}}
